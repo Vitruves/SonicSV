@@ -1,0 +1,7 @@
+# Readers measured in the "file to string columns" tier, plus what analyze.py needs.
+polars==2.2.0
+pyarrow==27.0.0
+pandas==3.1.2
+duckdb==2.0.1
+numpy==2.5.5
+scipy==1.18.1

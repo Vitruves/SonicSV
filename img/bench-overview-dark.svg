@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Parsing throughput by parser">
+<text x="0.0" y="20.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Parsing throughput, one thread, data in memory</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Geometric mean over six corpora, GB/s. Bars: median of 30 matched rounds. Whiskers: 95% bootstrap CI. Apple M3.</text>
+<text x="0.0" y="56.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Higher is better.</text>
+<line x1="150.0" y1="78.0" x2="150.0" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="150.0" y="332.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0</text>
+<line x1="299.8" y1="78.0" x2="299.8" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="299.8" y="332.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1</text>
+<line x1="449.5" y1="78.0" x2="449.5" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="449.5" y="332.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
+<line x1="599.3" y1="78.0" x2="599.3" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="599.3" y="332.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
+<line x1="749.0" y1="78.0" x2="749.0" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="749.0" y="332.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
+<text x="810.0" y="350.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">GB/s</text>
+<text x="140.0" y="99.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">SonicSV</text>
+<path d="M150.0,86.0 h642.6 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-642.6 z" fill="#0aac23"/>
+<line x1="796.1" y1="95.0" x2="797.1" y2="95.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="796.1" y1="92.0" x2="796.1" y2="98.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="797.1" y1="92.0" x2="797.1" y2="98.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="805.1" y="99.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">4.32</text>
+<text x="140.0" y="133.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">simd-csv (Rust)</text>
+<path d="M150.0,120.0 h324.1 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-324.1 z" fill="#5b6068"/>
+<line x1="477.8" y1="129.0" x2="478.6" y2="129.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="477.8" y1="126.0" x2="477.8" y2="132.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="478.6" y1="126.0" x2="478.6" y2="132.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="486.6" y="133.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">2.19</text>
+<text x="140.0" y="167.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">csv (Rust)</text>
+<path d="M150.0,154.0 h146.4 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-146.4 z" fill="#5b6068"/>
+<line x1="300.3" y1="163.0" x2="300.5" y2="163.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="300.3" y1="160.0" x2="300.3" y2="166.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="300.5" y1="160.0" x2="300.5" y2="166.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="308.5" y="167.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">1.00</text>
+<text x="140.0" y="201.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">encoding/csv (Go)</text>
+<path d="M150.0,188.0 h124.6 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-124.6 z" fill="#5b6068"/>
+<line x1="278.4" y1="197.0" x2="278.7" y2="197.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="278.4" y1="194.0" x2="278.4" y2="200.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="278.7" y1="194.0" x2="278.7" y2="200.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="286.7" y="201.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.86</text>
+<text x="140.0" y="235.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">zsv</text>
+<path d="M150.0,222.0 h102.8 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-102.8 z" fill="#5b6068"/>
+<line x1="256.8" y1="231.0" x2="256.9" y2="231.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="256.8" y1="228.0" x2="256.8" y2="234.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="256.9" y1="228.0" x2="256.9" y2="234.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="264.9" y="235.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.71</text>
+<text x="140.0" y="269.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">csv-parser (C++)</text>
+<path d="M150.0,256.0 h85.3 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-85.3 z" fill="#5b6068"/>
+<line x1="239.0" y1="265.0" x2="240.1" y2="265.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="239.0" y1="262.0" x2="239.0" y2="268.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="240.1" y1="262.0" x2="240.1" y2="268.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="248.1" y="269.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.60</text>
+<text x="140.0" y="303.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">libcsv</text>
+<path d="M150.0,290.0 h39.4 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-39.4 z" fill="#5b6068"/>
+<line x1="193.4" y1="299.0" x2="193.4" y2="299.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="193.4" y1="296.0" x2="193.4" y2="302.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="193.4" y1="296.0" x2="193.4" y2="302.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<text x="201.4" y="303.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="400">0.29</text>
+<line x1="150.0" y1="78.0" x2="150.0" y2="316.0" stroke="#474d55" stroke-width="1.0" stroke-linecap="round"/>
+</svg>

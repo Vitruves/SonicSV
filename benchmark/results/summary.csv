@@ -1,0 +1,78 @@
+tier,corpus,parser,rounds,median_gb_per_s,ci95_low,ci95_high
+native,numeric,zsv,30,0.7530,0.7520,0.7545
+native,numeric,SonicSV,30,3.7151,3.7121,3.7240
+native,numeric,csv (Rust),30,0.7787,0.7784,0.7792
+native,numeric,simd-csv (Rust),30,2.1972,2.1919,2.2091
+native,numeric,encoding/csv (Go),30,0.4754,0.4749,0.4761
+native,numeric,csv-parser (C++),30,0.3262,0.3248,0.3279
+native,numeric,libcsv,30,0.2785,0.2780,0.2788
+native,mixed,zsv,30,0.9750,0.9729,0.9772
+native,mixed,SonicSV,30,3.5161,3.5074,3.5208
+native,mixed,csv (Rust),30,1.1576,1.1564,1.1593
+native,mixed,simd-csv (Rust),30,2.5720,2.5667,2.5758
+native,mixed,encoding/csv (Go),30,0.7699,0.7690,0.7711
+native,mixed,csv-parser (C++),30,0.4777,0.4762,0.4799
+native,mixed,libcsv,30,0.2812,0.2809,0.2814
+native,wide,zsv,30,0.4781,0.4776,0.4784
+native,wide,SonicSV,30,1.9935,1.9917,1.9948
+native,wide,csv (Rust),30,0.4044,0.4041,0.4047
+native,wide,simd-csv (Rust),30,0.9840,0.9831,0.9848
+native,wide,encoding/csv (Go),30,0.2548,0.2547,0.2550
+native,wide,csv-parser (C++),30,0.3476,0.3457,0.3482
+native,wide,libcsv,30,0.2436,0.2435,0.2438
+native,quoted,zsv,30,0.6669,0.6655,0.6674
+native,quoted,SonicSV,30,3.7578,3.7546,3.7643
+native,quoted,csv (Rust),30,0.9870,0.9834,0.9884
+native,quoted,simd-csv (Rust),30,0.8704,0.8699,0.8716
+native,quoted,encoding/csv (Go),30,0.6887,0.6882,0.6899
+native,quoted,csv-parser (C++),30,0.3860,0.3799,0.4083
+native,quoted,libcsv,30,0.3125,0.3123,0.3129
+native,text,zsv,30,0.5118,0.5115,0.5124
+native,text,SonicSV,30,4.6986,4.6893,4.7085
+native,text,csv (Rust),30,1.4048,1.4040,1.4058
+native,text,simd-csv (Rust),30,3.3433,3.3367,3.3455
+native,text,encoding/csv (Go),30,1.8655,1.8613,1.8679
+native,text,csv-parser (C++),30,0.9815,0.9790,0.9833
+native,text,libcsv,30,0.3218,0.3214,0.3223
+native,long,zsv,30,1.0996,1.0990,1.1000
+native,long,SonicSV,30,14.0922,14.0738,14.1137
+native,long,csv (Rust),30,2.0276,2.0255,2.0308
+native,long,simd-csv (Rust),30,6.8407,6.8235,6.8542
+native,long,encoding/csv (Go),30,3.3468,3.3332,3.3585
+native,long,csv-parser (C++),30,2.1861,2.1763,2.1952
+native,long,libcsv,30,0.3086,0.3082,0.3088
+native,geometric mean,zsv,30,0.7133,0.7129,0.7138
+native,geometric mean,SonicSV,30,4.3177,4.3146,4.3209
+native,geometric mean,csv (Rust),30,1.0041,1.0034,1.0047
+native,geometric mean,simd-csv (Rust),30,2.1912,2.1888,2.1941
+native,geometric mean,encoding/csv (Go),30,0.8588,0.8577,0.8597
+native,geometric mean,csv-parser (C++),30,0.5961,0.5941,0.6018
+native,geometric mean,libcsv,30,0.2898,0.2896,0.2900
+readers,numeric,SonicSV (all cores),16,4.9885,4.5962,5.0698
+readers,numeric,SonicSV (1 thread),16,1.3713,1.3579,1.3801
+readers,numeric,duckdb,16,1.0300,1.0106,1.0576
+readers,numeric,pandas,16,0.0990,0.0975,0.0999
+readers,numeric,polars,16,3.4163,3.3513,3.4695
+readers,numeric,pyarrow,16,1.9822,1.9619,2.0016
+readers,numeric,python_csv,16,0.1152,0.1133,0.1162
+readers,mixed,SonicSV (all cores),16,5.4809,5.3962,5.5422
+readers,mixed,SonicSV (1 thread),16,1.6680,1.6230,1.6779
+readers,mixed,duckdb,16,1.1674,1.1363,1.1981
+readers,mixed,pandas,16,0.1862,0.1844,0.1872
+readers,mixed,polars,16,3.2306,3.1078,3.2807
+readers,mixed,pyarrow,16,3.1874,2.9624,3.2217
+readers,mixed,python_csv,16,0.1318,0.1300,0.1324
+readers,text,SonicSV (all cores),16,8.3894,7.6720,8.6745
+readers,text,SonicSV (1 thread),16,3.0393,2.9893,3.0598
+readers,text,duckdb,16,0.4215,0.4146,0.4242
+readers,text,pandas,16,0.2562,0.2486,0.2622
+readers,text,polars,16,3.8056,3.5826,3.9081
+readers,text,pyarrow,16,1.4790,1.4689,1.4804
+readers,text,python_csv,16,0.1801,0.1793,0.1805
+readers,geometric mean,SonicSV (all cores),16,6.1214,5.8917,6.2255
+readers,geometric mean,SonicSV (1 thread),16,1.9085,1.8789,1.9185
+readers,geometric mean,duckdb,16,0.7973,0.7820,0.8095
+readers,geometric mean,pandas,16,0.1678,0.1655,0.1695
+readers,geometric mean,polars,16,3.4761,3.3666,3.5185
+readers,geometric mean,pyarrow,16,2.1063,2.0513,2.1184
+readers,geometric mean,python_csv,16,0.1398,0.1382,0.1404

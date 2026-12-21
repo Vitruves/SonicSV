@@ -19,30 +19,83 @@ env:
 
 jobs:
   linux:
-    name: Linux (${{ matrix.cc }})
+    name: Linux x86_64 (${{ matrix.cc }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        cc: [gcc, clang]
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
     steps:
       - uses: actions/checkout@v4
       - name: Build & test
-        run: make test CC=${{ matrix.cc }} CFLAGS="-std=c11 $BASE_CFLAGS"
+        run: make test CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} CFLAGS="-std=c11 $BASE_CFLAGS"
+      - name: Build & run example
+        run: make example CC=${{ matrix.cc }} CFLAGS="-std=c11 $BASE_CFLAGS"
+      - name: Differential fuzzer
+        run: make fuzz CC=${{ matrix.cc }} CFLAGS="-std=c11 $BASE_CFLAGS" FUZZ_ARGS="--seed 1 --iters 5000"
+
+  linux-x86-simd:
+    name: Linux x86_64 SIMD tiers (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install QEMU user-mode emulator
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-user
+      - name: Build portable x86_64 binaries (runtime CPUID dispatch)
+        run: |
+          make build/sonicsv_test build/sonicsv_test_cpp build/include_order_smoke build/fuzz_differential \
+            CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} \
+            CFLAGS="-std=c11 -O3 -Wall -Wextra -Werror" \
+            CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -Werror"
+      - name: Test every x86_64 SIMD tier under QEMU
+        run: |
+          set -e
+          for cpu in qemu64 Nehalem Westmere SandyBridge Haswell Skylake-Server; do
+            echo "=== Testing x86_64 CPU model: $cpu ==="
+            qemu-x86_64 -cpu "$cpu" ./build/sonicsv_test -v
+            qemu-x86_64 -cpu "$cpu" ./build/fuzz_differential --seed 1 --iters 1500 --features native
+          done
+
+  linux-compat:
+    name: Linux compat matrix (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: C99/C11/C17, direct C++11/17/20, and feature flags (-Wpedantic -Werror)
+        run: make test-compat CC=${{ matrix.cc }} CXX=${{ matrix.cxx }}
 
   linux-sanitizers:
-    name: Linux sanitizers (clang)
+    name: Linux sanitizers (clang ASan+UBSan)
     runs-on: ubuntu-latest
     env:
       ASAN_OPTIONS: detect_leaks=1
-      UBSAN_OPTIONS: print_stacktrace=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
     steps:
       - uses: actions/checkout@v4
       # The Makefile builds a C++ smoke binary that links against the
       # sanitizer-instrumented C objects, so the C++ side must use the same
       # toolchain (clang++) and the same -fsanitize flags — otherwise the
-      # link fails with `undefined reference to __asan_*` / `__ubsan_*`
-      # because g++ doesn't pull in clang's sanitizer runtime.
+      # link fails with `undefined reference to __asan_*` / `__ubsan_*`.
       - name: Build & test with ASan/UBSan
         run: |
           make test \
@@ -50,6 +103,32 @@ jobs:
             CXX=clang++ \
             CFLAGS="-std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer" \
             CXXFLAGS="-std=c++17 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer"
+      - name: Differential fuzzer under ASan/UBSan
+        run: |
+          make fuzz \
+            CC=clang \
+            CFLAGS="-std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer" \
+            FUZZ_ARGS="--seed 42 --iters 3000"
+
+  linux-arm64:
+    name: Linux ARM64 NEON (${{ matrix.cc }})
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & test
+        run: make test CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} CFLAGS="-std=c11 $BASE_CFLAGS"
+      - name: Compatibility matrix
+        run: make test-compat CC=${{ matrix.cc }} CXX=${{ matrix.cxx }}
+      - name: Differential fuzzer
+        run: make fuzz CC=${{ matrix.cc }} CFLAGS="-std=c11 $BASE_CFLAGS" FUZZ_ARGS="--seed 1 --iters 5000"
 
   rocky:
     name: Rocky Linux 9 (gcc)
@@ -64,27 +143,59 @@ jobs:
         run: make test CFLAGS="-std=c11 $BASE_CFLAGS"
 
   macos:
-    name: macOS (clang)
+    name: macOS Apple Silicon (clang)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build & test
-        run: make test CC=clang CFLAGS="-std=c11 $BASE_CFLAGS"
+        run: make test CC=clang CXX=clang++ CFLAGS="-std=c11 $BASE_CFLAGS"
+      - name: Compatibility matrix
+        run: make test-compat CC=clang CXX=clang++
+      - name: Differential fuzzer
+        run: make fuzz CC=clang CFLAGS="-std=c11 $BASE_CFLAGS" FUZZ_ARGS="--seed 1 --iters 5000"
+      - name: Build & test with ASan/UBSan
+        run: |
+          make clean
+          make test \
+            CC=clang \
+            CXX=clang++ \
+            CFLAGS="-std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer" \
+            CXXFLAGS="-std=c++17 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer"
 
   windows-msvc:
-    name: Windows (MSVC)
+    name: Windows MSVC (${{ matrix.label }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: scalar
+            arch_flag: ""
+          - label: AVX
+            arch_flag: "/arch:AVX"
+          - label: AVX2
+            arch_flag: "/arch:AVX2"
     steps:
       - uses: actions/checkout@v4
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
-      - name: Build & run C tests
+      - name: Build & run C and C++ tests
         shell: cmd
         run: |
           mkdir build
-          cl /nologo /std:c11 /O2 /W3 /DSONICSV_IMPLEMENTATION /I. tests\include_order_smoke.c /Fe:build\include_order_smoke.exe
-          cl /nologo /std:c11 /O2 /W3 /DSONICSV_IMPLEMENTATION /I. /c tests\sonicsv_impl.c /Fo:build\sonicsv_impl.obj
-          cl /nologo /EHsc /std:c++17 /O2 /W3 /I. tests\sonicsv_test.cpp build\sonicsv_impl.obj /Fe:build\sonicsv_test_cpp.exe
-          cl /nologo /std:c11 /O2 /W3 /DSONICSV_IMPLEMENTATION /I. tests/sonicsv_test.c /Fe:sonicsv_test.exe
-          sonicsv_test.exe
+          cl /nologo /std:c11 /O2 /W3 ${{ matrix.arch_flag }} /DSONICSV_IMPLEMENTATION /I. tests\include_order_smoke.c /Fe:build\include_order_smoke.exe
+          cl /nologo /std:c11 /O2 /W3 ${{ matrix.arch_flag }} /DSONICSV_IMPLEMENTATION /I. /c tests\sonicsv_impl.c /Fo:build\sonicsv_impl.obj
+          cl /nologo /EHsc /std:c++17 /O2 /W3 ${{ matrix.arch_flag }} /I. tests\sonicsv_test.cpp build\sonicsv_impl.obj /Fe:build\sonicsv_test_cpp.exe
+          cl /nologo /EHsc /std:c++17 /O2 /W3 ${{ matrix.arch_flag }} /DSONICSV_IMPLEMENTATION /I. /TP /c tests\sonicsv_impl.c /Fo:build\sonicsv_impl_cpp.obj
+          cl /nologo /EHsc /std:c++17 /O2 /W3 ${{ matrix.arch_flag }} /I. tests\sonicsv_test.cpp build\sonicsv_impl_cpp.obj /Fe:build\sonicsv_test_cpp_direct.exe
+          build\sonicsv_test_cpp_direct.exe
+          cl /nologo /std:c11 /O2 /W3 ${{ matrix.arch_flag }} /DSONICSV_IMPLEMENTATION /I. tests\sonicsv_test.c /Fe:sonicsv_test.exe
+          sonicsv_test.exe -v
+      - name: Compile-check AVX-512 and feature flags (MSVC)
+        if: matrix.label == 'AVX2'
+        shell: cmd
+        run: |
+          cl /nologo /std:c11 /O2 /W3 /arch:AVX512 /DSONICSV_IMPLEMENTATION /I. /c tests\sonicsv_impl.c /Fo:build\sonicsv_avx512.obj
+          cl /nologo /std:c11 /O2 /W3 /DSONICSV_IMPLEMENTATION /DSONICSV_DISABLE_SIMD /I. /c tests\sonicsv_impl.c /Fo:build\sonicsv_nosimd.obj
+          cl /nologo /std:c11 /O2 /W3 /DSONICSV_IMPLEMENTATION /DSONICSV_NO_PARALLEL /I. /c tests\sonicsv_impl.c /Fo:build\sonicsv_nopar.obj

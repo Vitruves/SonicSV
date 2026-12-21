@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 366" width="880" height="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="SonicSV throughput by number of threads">
+<text x="0.0" y="20.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">SonicSV as a column reader, by number of threads</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">File on disk to string columns in memory, GB/s, median of 10 rounds. The row callback runs on the worker threads (parallel_unordered).</text>
+<text x="0.0" y="56.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">The test machine has 4 performance and 4 efficiency cores.</text>
+<line x1="46.0" y1="316.0" x2="680.0" y2="316.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="38.0" y="320.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
+<line x1="46.0" y1="266.4" x2="680.0" y2="266.4" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="38.0" y="270.4" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">2</text>
+<line x1="46.0" y1="216.9" x2="680.0" y2="216.9" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="38.0" y="220.9" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">4</text>
+<line x1="46.0" y1="167.3" x2="680.0" y2="167.3" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="38.0" y="171.3" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">6</text>
+<line x1="46.0" y1="117.8" x2="680.0" y2="117.8" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="38.0" y="121.8" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">8</text>
+<text x="46.0" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1</text>
+<text x="136.6" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
+<text x="227.1" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
+<text x="317.7" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
+<text x="498.9" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">6</text>
+<text x="680.0" y="334.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8</text>
+<text x="363.0" y="354.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">worker threads</text>
+<text x="38.0" y="76.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">GB/s</text>
+<line x1="317.7" y1="86.0" x2="317.7" y2="316.0" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="323.7" y="308.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">4 performance cores</text>
+<line x1="46.0" y1="316.0" x2="680.0" y2="316.0" stroke="#474d55" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="46.0,282.4 136.6,261.5 227.1,242.9 317.7,225.9 498.9,209.3 680.0,192.3" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="282.4" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="136.6" cy="261.5" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="227.1" cy="242.9" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="317.7" cy="225.9" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="498.9" cy="209.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="680.0" cy="192.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<polyline points="46.0,274.5 136.6,257.9 227.1,234.0 317.7,215.8 498.9,195.7 680.0,178.9" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="274.5" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="136.6" cy="257.9" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="227.1" cy="234.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="317.7" cy="215.8" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="498.9" cy="195.7" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="680.0" cy="178.9" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<polyline points="46.0,240.6 136.6,202.3 227.1,166.3 317.7,135.4 498.9,110.8 680.0,97.0" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="240.6" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="136.6" cy="202.3" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="227.1" cy="166.3" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="317.7" cy="135.4" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="498.9" cy="110.8" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="680.0" cy="97.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="694.0" y="95.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">text</text>
+<text x="694.0" y="109.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">8.84 GB/s, 2.9× one thread</text>
+<text x="694.0" y="167.6" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">mixed</text>
+<text x="694.0" y="181.6" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">5.53 GB/s, 3.3× one thread</text>
+<text x="694.0" y="199.6" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">numeric</text>
+<text x="694.0" y="213.6" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">4.99 GB/s, 3.7× one thread</text>
+</svg>

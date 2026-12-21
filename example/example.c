@@ -362,7 +362,9 @@ int main(int argc, char *argv[]) {
     } else {
         if (simd & CSV_SIMD_AVX512) printf("AVX-512 ");
         if (simd & CSV_SIMD_AVX2) printf("AVX2 ");
+        if (simd & CSV_SIMD_AVX) printf("AVX ");
         if (simd & CSV_SIMD_SSE4_2) printf("SSE4.2 ");
+        if (simd & CSV_SIMD_PCLMUL) printf("PCLMUL ");
         if (simd & CSV_SIMD_NEON) printf("NEON ");
         if (simd & CSV_SIMD_SVE) printf("SVE ");
     }

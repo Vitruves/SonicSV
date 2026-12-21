@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 326" width="880" height="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="SonicSV speedup over each parser">
+<text x="0.0" y="20.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">How many times faster SonicSV is</text>
+<text x="0.0" y="40.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Time of each parser divided by SonicSV's, same round. Large dot: geometric mean over six corpora with 95% bootstrap CI.</text>
+<text x="0.0" y="56.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Small dots: one corpus each. Faster with p &lt; 0.05 in 36 of 36 comparisons (Wilcoxon signed-rank, Holm-adjusted); hollow dots are the rest.</text>
+<line x1="167.1" y1="82.0" x2="167.1" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="167.1" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1×</text>
+<line x1="279.6" y1="82.0" x2="279.6" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="279.6" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2×</text>
+<line x1="428.3" y1="82.0" x2="428.3" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="428.3" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">5×</text>
+<line x1="540.7" y1="82.0" x2="540.7" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="540.7" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">10×</text>
+<line x1="653.2" y1="82.0" x2="653.2" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="653.2" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">20×</text>
+<line x1="801.9" y1="82.0" x2="801.9" y2="298.0" stroke="#262c34" stroke-width="1.0" stroke-linecap="round"/>
+<text x="801.9" y="314.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">50×</text>
+<line x1="167.1" y1="78.0" x2="167.1" y2="298.0" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="173.1" y="84.0" font-size="11" fill="#9c9c9c" text-anchor="start" font-weight="400">parity, 1×</text>
+<text x="140.0" y="104.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs simd-csv (Rust)</text>
+<circle cx="251.7" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="217.7" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="281.7" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="404.3" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="222.5" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="284.2" cy="100.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="276.8" y1="100.0" x2="277.3" y2="100.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="276.8" y1="97.0" x2="276.8" y2="103.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="277.3" y1="97.0" x2="277.3" y2="103.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="277.0" cy="100.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="416.3" y="104.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">1.97×</text>
+<text x="140.0" y="140.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs csv (Rust)</text>
+<circle cx="420.7" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="347.2" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="425.9" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="384.2" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="363.0" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="481.8" cy="136.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="403.7" y1="136.0" x2="404.0" y2="136.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="403.7" y1="133.0" x2="403.7" y2="139.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="404.0" y1="133.0" x2="404.0" y2="139.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="403.8" cy="136.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="493.8" y="140.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">4.30×</text>
+<text x="140.0" y="176.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs encoding/csv (Go)</text>
+<circle cx="501.0" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="413.3" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="500.8" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="442.4" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="317.0" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="400.4" cy="172.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="429.0" y1="172.0" x2="429.3" y2="172.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="429.0" y1="169.0" x2="429.0" y2="175.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="429.3" y1="169.0" x2="429.3" y2="175.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="429.1" cy="172.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="513.0" y="176.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">5.03×</text>
+<text x="140.0" y="212.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs zsv</text>
+<circle cx="426.3" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="375.2" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="398.8" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="447.6" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="526.9" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="580.9" cy="208.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="459.1" y1="208.0" x2="459.5" y2="208.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="459.1" y1="205.0" x2="459.1" y2="211.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="459.5" y1="205.0" x2="459.5" y2="211.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="459.3" cy="208.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="592.9" y="212.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">6.05×</text>
+<text x="140.0" y="248.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs csv-parser (C++)</text>
+<circle cx="562.3" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="490.7" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="450.5" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="536.6" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="421.2" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="469.4" cy="244.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="486.8" y1="244.0" x2="489.0" y2="244.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="486.8" y1="241.0" x2="486.8" y2="247.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="489.0" y1="241.0" x2="489.0" y2="247.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="488.4" cy="244.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="574.3" y="248.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">7.25×</text>
+<text x="140.0" y="284.5" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">vs libcsv</text>
+<circle cx="587.8" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="577.0" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="508.0" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="570.7" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="602.1" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<circle cx="787.1" cy="280.0" r="4.5" fill="#5b6068" stroke="#0d1117" stroke-width="2"/>
+<line x1="605.3" y1="280.0" x2="605.6" y2="280.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="605.3" y1="277.0" x2="605.3" y2="283.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="605.6" y1="277.0" x2="605.6" y2="283.0" stroke="#efefef" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="605.5" cy="280.0" r="6.5" fill="#0aac23" stroke="#0d1117" stroke-width="2"/>
+<text x="799.1" y="284.5" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">14.9×</text>
+</svg>

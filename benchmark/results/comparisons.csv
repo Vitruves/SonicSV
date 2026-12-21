@@ -1,0 +1,52 @@
+tier,corpus,reference,parser,rounds,speedup,ci95_low,ci95_high,wilcoxon_p,p_holm,share_of_rounds_reference_faster
+native,numeric,SonicSV,zsv,30,4.9396,4.9242,4.9537,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,zsv,30,3.6049,3.5937,3.6137,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,zsv,30,4.1690,4.1652,4.1730,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,zsv,30,5.6332,5.6246,5.6514,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,zsv,30,9.1808,9.1589,9.1995,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,zsv,30,12.8086,12.7889,12.8381,1.86e-09,6.71e-08,1.000
+native,numeric,SonicSV,csv (Rust),30,4.7727,4.7620,4.7883,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,csv (Rust),30,3.0345,3.0281,3.0396,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,csv (Rust),30,4.9270,4.9236,4.9312,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,csv (Rust),30,3.8105,3.8007,3.8322,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,csv (Rust),30,3.3446,3.3366,3.3540,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,csv (Rust),30,6.9556,6.9444,6.9614,1.86e-09,6.71e-08,1.000
+native,numeric,SonicSV,simd-csv (Rust),30,1.6846,1.6749,1.6970,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,simd-csv (Rust),30,1.3660,1.3648,1.3689,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,simd-csv (Rust),30,2.0260,2.0217,2.0269,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,simd-csv (Rust),30,4.3140,4.3007,4.3296,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,simd-csv (Rust),30,1.4074,1.4023,1.4092,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,simd-csv (Rust),30,2.0578,2.0529,2.0623,1.86e-09,6.71e-08,1.000
+native,numeric,SonicSV,encoding/csv (Go),30,7.8266,7.7963,7.8402,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,encoding/csv (Go),30,4.5611,4.5556,4.5763,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,encoding/csv (Go),30,7.8209,7.8150,7.8274,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,encoding/csv (Go),30,5.4544,5.4413,5.4668,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,encoding/csv (Go),30,2.5188,2.5125,2.5255,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,encoding/csv (Go),30,4.2105,4.1973,4.2213,1.86e-09,6.71e-08,1.000
+native,numeric,SonicSV,csv-parser (C++),30,11.4233,11.3225,11.4822,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,csv-parser (C++),30,7.3450,7.2918,7.3788,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,csv-parser (C++),30,5.7335,5.7105,5.7616,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,csv-parser (C++),30,9.7504,9.1867,9.8687,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,csv-parser (C++),30,4.7874,4.7734,4.8065,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,csv-parser (C++),30,6.4427,6.4130,6.4686,1.86e-09,6.71e-08,1.000
+native,numeric,SonicSV,libcsv,30,13.3651,13.3189,13.4153,1.86e-09,6.71e-08,1.000
+native,mixed,SonicSV,libcsv,30,12.5014,12.4817,12.5173,1.86e-09,6.71e-08,1.000
+native,wide,SonicSV,libcsv,30,8.1752,8.1690,8.1859,1.86e-09,6.71e-08,1.000
+native,quoted,SonicSV,libcsv,30,12.0300,12.0067,12.0421,1.86e-09,6.71e-08,1.000
+native,text,SonicSV,libcsv,30,14.5946,14.5665,14.6455,1.86e-09,6.71e-08,1.000
+native,long,SonicSV,libcsv,30,45.6530,45.5657,45.7075,1.86e-09,6.71e-08,1.000
+readers,numeric,SonicSV (all cores),duckdb,16,4.7615,4.6662,4.9857,3.05e-05,0.000458,1.000
+readers,mixed,SonicSV (all cores),duckdb,16,4.6541,4.5233,4.8013,3.05e-05,0.000458,1.000
+readers,text,SonicSV (all cores),duckdb,16,20.3533,18.2047,20.8266,3.05e-05,0.000458,1.000
+readers,numeric,SonicSV (all cores),pandas,16,50.7949,49.4239,51.5559,3.05e-05,0.000458,1.000
+readers,mixed,SonicSV (all cores),pandas,16,29.4067,29.0176,29.9569,3.05e-05,0.000458,1.000
+readers,text,SonicSV (all cores),pandas,16,33.3659,31.7865,34.6314,3.05e-05,0.000458,1.000
+readers,numeric,SonicSV (all cores),polars,16,1.4720,1.3882,1.4903,6.1e-05,0.000458,0.938
+readers,mixed,SonicSV (all cores),polars,16,1.6697,1.6497,1.7240,6.1e-05,0.000458,0.938
+readers,text,SonicSV (all cores),polars,16,2.2662,2.1966,2.3583,3.05e-05,0.000458,1.000
+readers,numeric,SonicSV (all cores),pyarrow,16,2.5246,2.3012,2.5463,3.05e-05,0.000458,1.000
+readers,mixed,SonicSV (all cores),pyarrow,16,1.7346,1.7030,1.8429,6.1e-05,0.000458,0.938
+readers,text,SonicSV (all cores),pyarrow,16,5.7555,5.1967,5.9175,3.05e-05,0.000458,1.000
+readers,numeric,SonicSV (all cores),python_csv,16,43.7586,43.2088,44.4670,3.05e-05,0.000458,1.000
+readers,mixed,SonicSV (all cores),python_csv,16,41.7122,41.1423,42.4612,3.05e-05,0.000458,1.000
+readers,text,SonicSV (all cores),python_csv,16,46.9786,43.8132,48.4198,3.05e-05,0.000458,1.000

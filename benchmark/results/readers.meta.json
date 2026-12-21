@@ -1,0 +1,83 @@
+{
+ "tier": "readers",
+ "rounds": 16,
+ "warmup": 1,
+ "timed_parses": 3,
+ "statistic": "fastest timed parse per process",
+ "load_average": {
+  "start": [
+   2.46240234375,
+   2.6171875,
+   4.80126953125
+  ],
+  "per_round": [
+   2.46,
+   2.36,
+   2.21,
+   3.42,
+   3.5,
+   3.32,
+   3.32,
+   3.17,
+   3.18,
+   2.99,
+   2.94,
+   3.33,
+   3.47,
+   3.14,
+   3.03,
+   3.03
+  ],
+  "waited_seconds": 355,
+  "end": [
+   2.80419921875,
+   3.97314453125,
+   4.80810546875
+  ]
+ },
+ "seconds": 619,
+ "corpora": [
+  {
+   "name": "numeric",
+   "bytes": 64219749,
+   "rows": 815104,
+   "ncols": 10,
+   "description": "10 numeric columns, ~6 bytes per field"
+  },
+  {
+   "name": "mixed",
+   "bytes": 64424718,
+   "rows": 450560,
+   "ncols": 12,
+   "description": "12 columns: names, dates, quoted notes"
+  },
+  {
+   "name": "wide",
+   "bytes": 64904685,
+   "rows": 245760,
+   "ncols": 60,
+   "description": "60 very short columns, 15% empty"
+  },
+  {
+   "name": "quoted",
+   "bytes": 64247458,
+   "rows": 598016,
+   "ncols": 8,
+   "description": "8 columns, every field quoted"
+  },
+  {
+   "name": "text",
+   "bytes": 65004933,
+   "rows": 167936,
+   "ncols": 4,
+   "description": "long quoted text with line breaks"
+  },
+  {
+   "name": "long",
+   "bytes": 64669072,
+   "rows": 102400,
+   "ncols": 6,
+   "description": "6 unquoted columns of 60 to 240 bytes"
+  }
+ ]
+}
