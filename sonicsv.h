@@ -2010,7 +2010,7 @@ static sonicsv_force_inline csv_error_t csv_stabilize_pending_fields(
      }
 
      field_data = p->field_data_pool + p->field_data_pool_size;
-     memcpy((char*)field_data, d, s);
+     if (s) memcpy((char*)field_data, d, s);   // d may be NULL for an empty field
      ((char*)field_data)[s] = '\0';
      p->field_data_pool_size = required_size;
    } else if (sonicsv_unlikely(p->options.trim_whitespace && s > 0)) {

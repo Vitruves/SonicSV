@@ -1111,5 +1111,6 @@ int main(int argc, char **argv) {
                csv_par_test_stats.chunks_delivered, csv_par_test_stats.fallbacks);
     unlink(g_tmpfile);
     free(b.d);
+    free(seen);
     return nseen ? 1 : 0;
 }

@@ -41,6 +41,11 @@ jobs:
   linux-x86-simd:
     name: Linux x86_64 SIMD tiers (${{ matrix.cc }})
     runs-on: ubuntu-latest
+    # The ubuntu-26.04 runner image installs the amd64v3 variant of its
+    # packages: its libc needs AVX2, so nothing runs under an emulated CPU
+    # older than Haswell (even /bin/true dies with SIGILL). The stock
+    # ubuntu:26.04 container image has the baseline x86-64 userland.
+    container: ubuntu:26.04
     strategy:
       fail-fast: false
       matrix:
@@ -51,8 +56,14 @@ jobs:
             cxx: clang++
     steps:
       - uses: actions/checkout@v4
-      - name: Install QEMU user-mode emulator
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-user
+      - name: Install toolchain and QEMU user-mode emulator
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends make libc6-dev gcc g++ clang qemu-user
+      - name: Check that the userland runs on the oldest emulated CPU
+        run: qemu-x86_64 -cpu qemu64 /bin/true
       - name: Build portable x86_64 binaries (runtime CPUID dispatch)
         run: |
           make build/sonicsv_test build/sonicsv_test_cpp build/include_order_smoke build/fuzz_differential \
